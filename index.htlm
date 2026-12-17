@@ -1,1 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Копилка" />
+  <title>Умная Копилка</title>
+  <style>
+    :root {
+      --bg: #f6f8ff;
+      --card: #ffffff;
+      --primary: #5b5ce6;
+      --primary-soft: #ececff;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --text: #18181b;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --radius: 20px;
+    }
 
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .child-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(24, 24, 27, 0.04);
+    }
+
+    .avatar-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary-soft);
+      font-size: 24px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .child-name {
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .child-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .parent-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .parent-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #5b5ce6 0%, #7c3aed 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(91, 92, 230, 0.25);
+    }
+
+    .hero-label {
+      font-size: 13px;
+      opacity: 0.9;
+      margin-bottom: 6px;
+    }
+
+    .hero-balance {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 10px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(24, 24, 27, 0.03);
+    }
+
+    .goal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .goal-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .goal-emoji {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--amber-soft);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+    }
+
+    .goal-title {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .goal-numbers {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .progress-wrap {
+      height: 14px;
+      background: #eef0f6;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .goal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pct-badge {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--green);
+    }
+
+    .task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .task-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .task-reward {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .status-waiting {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .plus {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .minus {
+      color: var(--rose);
+      font-weight: 700;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px 12px;
+    }
+
+    .nav-btn span:first-child {
+      font-size: 20px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 20px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    .field {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      margin-bottom: 12px;
+      background: #fafafa;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .avatar-option {
+      font-size: 28px;
+      padding: 10px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .avatar-option.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .parent-panel {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .row-gap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 12px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top-bar">
+      <div class="child-badge">
+        <button class="avatar-btn" id="avatarBtn" title="Сменить аватар">🦊</button>
+        <div>
+          <div class="child-name" id="childNameDisplay">Маленький герой</div>
+          <div class="child-sub" id="levelDisplay">Уровень 1 • Новичок</div>
+        </div>
+      </div>
+      <button class="parent-btn" id="parentModeBtn">🔒 Родителям</button>
+    </div>
+
+    <div id="parentBanner" class="parent-panel" style="display:none;">
+      <strong>Режим родителя активен</strong>
+      <div class="row-gap">
+        <button class="btn btn-green btn-sm" onclick="openMoneyModal('add')">+ Начислить</button>
+        <button class="btn btn-soft btn-sm" onclick="openMoneyModal('spend')">− Списать</button>
+        <button class="btn btn-soft btn-sm" onclick="openPinChangeModal()">Сменить PIN</button>
+        <button class="btn btn-soft btn-sm" onclick="exitParentMode()">Выйти</button>
+      </div>
+    </div>
+
+    <!-- Вкладка 1: Главная и цели -->
+    <div id="tab-home">
+      <div class="hero-card">
+        <div class="hero-label">Доступно в кошельке</div>
+        <div class="hero-balance" id="walletDisplay">0 ₽</div>
+        <div class="hero-stats">
+          <div class="pill" id="savedTotalPill">В копилках: 0 ₽</div>
+          <div class="pill" id="goalsCountPill">Целей: 0</div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2>Мои копилки</h2>
+        <button class="btn btn-primary btn-sm" onclick="openGoalModal()">+ Цель</button>
+      </div>
+      <div id="goalsList"></div>
+
+      <div class="section-title">
+        <h2>Последние операции</h2>
+      </div>
+      <div class="card" id="historyList"></div>
+    </div>
+
+    <!-- Вкладка 2: Задания -->
+    <div id="tab-tasks" style="display:none;">
+      <div class="section-title">
+        <h2>Задания за награду</h2>
+        <button class="btn btn-primary btn-sm" id="addTaskBtn" onclick="openTaskModal()" style="display:none;">+ Задание</button>
+      </div>
+      <p class="child-sub" style="margin-top:-4px; margin-bottom:12px;">
+        Выполни дело, нажми «Готово», а родитель подтвердит и начислит деньги.
+      </p>
+      <div id="tasksList"></div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
+      <span>🐷</span>
+      <span>Копилки</span>
+    </button>
+    <button class="nav-btn" id="nav-tasks" onclick="switchTab('tasks')">
+      <span>⭐</span>
+      <span>Задания</span>
+    </button>
+  </nav>
+
+  <!-- Модалка PIN-кода -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal">
+      <h3>Вход для родителей</h3>
+      <p class="child-sub" style="margin-bottom:10px;">Введите PIN-код (по умолчанию 1234)</p>
+      <input type="password" inputmode="numeric" maxlength="6" class="field" id="pinInput" placeholder="PIN-код" />
+      <div class="modal-actions">
+        <button class="btn btn-soft" onclick="closeModal('pinModal')">Отмена</button>
+        <button class="btn btn-primary" onclick="checkPin()">Войти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка смены PIN -->
+  <div class="modal-backdrop" id="changePinModal">
+    <div class="modal">
+      <h3>Новый PIN-код</h3>
+      <input type="password" inputmode="numeric" maxlength="6" class="field" id="newPinInput" placeholder="4 цифры, например 4321" />
+      <div class="modal-actions">
+        <button class="btn btn-soft" onclick="closeModal('changePinModal')">Отмена</button>
+        <button class="btn btn-primary" onclick="saveNewPin()">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка профиля -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal">
+      <h3>Кто копит?</h3>
+      <input type="text" class="field" id="childNameInput" placeholder="Имя ребёнка" maxlength="20" />
+      <div class="avatar-grid" id="avatarGrid"></div>
+      <div class="modal-actions">
+        <button class="btn btn-soft" onclick="closeModal('profileModal')">Отмена</button>
+        <button class="btn btn-primary" onclick="saveProfile()">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка новой цели -->
+  <div class="modal-backdrop" id="goalModal">
+    <div class="modal">
+      <h3>Новая цель</h3>
+      <input type="text" class="field" id="goalEmojiInput" placeholder="Эмодзи, например 🚲 или 🎮" maxlength="4" value="🎯" />
+      <input type="text" class="field" id="goalTitleInput" placeholder="На что копим? (например, Самокат)" maxlength="30" />
+      <input type="number" inputmode="numeric" class="field" id="goalTargetInput" placeholder="Сколько нужно накопить (₽)" min="1" />
+      <div class="modal-actions">
+        <button class="btn btn-soft" onclick="closeModal('goalModal')">Отмена</button>
+        <button class="btn btn-primary" onclick="createGoal()">Создать</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка пополнения цели из кошелька -->
+  <div class="modal-backdrop" id="depositGoalModal">
+    <div class="modal">
+      <h3 id="depositGoalTitle">Положить в копилку</h3>
+      <p class="child-sub" id="depositWalletHint" style="margin-bottom:10px;"></p>
+      <input type="number" inputmode="numeric" class="field" id="depositAmountInput" placeholder="Сумма в ₽" min="1" />
+      <div class="modal-actions">
+        <button class="btn btn-soft" onclick="closeModal('depositGoalModal')">Отмена</button>
+        <button class="btn btn-green" onclick="confirmDepositGoal()">Отложить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка начисления/списания родителем -->
+  <div class="modal-backdrop" id="moneyModal">
+    <div class="modal">
+      <h3 id="moneyModalTitle">Начислить деньги</h3>
+      <input type="number" inputmode="numeric" class="field" id="moneyAmountInput" placeholder="Сумма в ₽" min="1" />
+      <input type="text" class="field" id="moneyReasonInput" placeholder="Причина (например, карманные или подарок)" maxlength="40" />
+      <div class="modal-actions">
+        <button class="btn btn-soft" onclick="closeModal('moneyModal')">Отмена</button>
+        <button class="btn btn-primary" onclick="confirmMoneyAction()">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка нового задания -->
+  <div class="modal-backdrop" id="taskModal">
+    <div class="modal">
+      <h3>Новое задание</h3>
+      <input type="text" class="field" id="taskTitleInput" placeholder="Например: Убрать в комнате" maxlength="40" />
+      <input type="number" inputmode="numeric" class="field" id="taskRewardInput" placeholder="Награда в ₽" min="1" />
+      <div class="modal-actions">
+        <button class="btn btn-soft" onclick="closeModal('taskModal')">Отмена</button>
+        <button class="btn btn-primary" onclick="createTask()">Добавить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "kids_piggy_bank_v1";
+    const AVATARS = ["🦊", "🦖", "🚀", "🐱", "🐶", "🦄", "🐼", "🤖"];
+
+    const defaultState = {
+      childName: "Маленький герой",
+      avatar: "🦊",
+      pin: "1234",
+      wallet: 200,
+      goals: [
+        { id: "g1", emoji: "🧱", title: "Новый набор конструктора", target: 1500, saved: 450 }
+      ],
+      tasks: [
+        { id: "t1", title: "Убрать игрушки перед сном", reward: 50, status: "idle" },
+        { id: "t2", title: "Полить цветы", reward: 30, status: "idle" }
+      ],
+      history: [
+        { id: "h1", text: "Стартовый бонус", amount: 200 }
+      ]
+    };
+
+    let state = loadState();
+    let isParent = false;
+    let moneyMode = "add";
+    let activeGoalId = null;
+    let selectedAvatar = state.avatar;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function addHistory(text, amount) {
+      state.history.unshift({
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        text,
+        amount
+      });
+      state.history = state.history.slice(0, 20);
+    }
+
+    function getLevelInfo() {
+      const totalSaved = state.goals.reduce((acc, g) => acc + g.saved, 0) + state.wallet;
+      const level = Math.max(1, Math.floor(totalSaved / 500) + 1);
+      const titles = ["Новичок", "Копильщик", "Мастер накоплений", "Юный финансист", "Супер-инвестор"];
+      const title = titles[Math.min(titles.length - 1, level - 1)];
+      return { level, title, totalSaved };
+    }
+
+    function render() {
+      const { level, title, totalSaved } = getLevelInfo();
+      document.getElementById("avatarBtn").textContent = state.avatar;
+      document.getElementById("childNameDisplay").textContent = state.childName;
+      document.getElementById("levelDisplay").textContent = `Уровень ${level} • ${title}`;
+      document.getElementById("walletDisplay").textContent = `${state.wallet} ₽`;
+      document.getElementById("savedTotalPill").textContent = `Накоплено всего: ${totalSaved} ₽`;
+      document.getElementById("goalsCountPill").textContent = `Целей: ${state.goals.length}`;
+
+      const parentBtn = document.getElementById("parentModeBtn");
+      const parentBanner = document.getElementById("parentBanner");
+      const addTaskBtn = document.getElementById("addTaskBtn");
+
+      if (isParent) {
+        parentBtn.textContent = "🔓 Родитель";
+        parentBtn.classList.add("active");
+        parentBanner.style.display = "block";
+        addTaskBtn.style.display = "inline-block";
+      } else {
+        parentBtn.textContent = "🔒 Родителям";
+        parentBtn.classList.remove("active");
+        parentBanner.style.display = "none";
+        addTaskBtn.style.display = "none";
+      }
+
+      renderGoals();
+      renderTasks();
+      renderHistory();
+      saveState();
+    }
+
+    function renderGoals() {
+      const container = document.getElementById("goalsList");
+      if (!state.goals.length) {
+        container.innerHTML = `<div class="card empty">Пока нет целей. Нажми «+ Цель», чтобы начать копить!</div>`;
+        return;
+      }
+
+      container.innerHTML = state.goals.map(g => {
+        const pct = Math.min(100, Math.round((g.saved / Math.max(1, g.target)) * 100));
+        const done = g.saved >= g.target;
+        return `
+          <div class="card">
+            <div class="goal-top">
+              <div class="goal-info">
+                <div class="goal-emoji">${escapeHtml(g.emoji || "🎯")}</div>
+                <div>
+                  <div class="goal-title">${escapeHtml(g.title)}</div>
+                  <div class="goal-numbers">${g.saved} ₽ из ${g.target} ₽ ${done ? "• Цель достигнута! 🎉" : ""}</div>
+                </div>
+              </div>
+              ${isParent ? `<button class="btn btn-soft btn-sm" onclick="deleteGoal('${g.id}')">Удалить</button>` : ""}
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-bar" style="width:${pct}%"></div>
+            </div>
+            <div class="goal-footer">
+              <span class="pct-badge">${pct}%</span>
+              <button class="btn btn-green btn-sm" onclick="openDepositGoal('${g.id}')">+ Отложить</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTasks() {
+      const container = document.getElementById("tasksList");
+      if (!state.tasks.length) {
+        container.innerHTML = `<div class="card empty">Заданий пока нет.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.tasks.map(t => {
+        let actionHtml = "";
+        if (t.status === "idle") {
+          actionHtml = `<button class="btn btn-primary btn-sm" onclick="markTaskDone('${t.id}')">Готово</button>`;
+        } else if (t.status === "pending") {
+          if (isParent) {
+            actionHtml = `
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-green btn-sm" onclick="approveTask('${t.id}')">Одобрить</button>
+                <button class="btn btn-soft btn-sm" onclick="rejectTask('${t.id}')">Нет</button>
+              </div>
+            `;
+          } else {
+            actionHtml = `<span class="status-waiting">Ждёт проверки</span>`;
+          }
+        }
+
+        return `
+          <div class="card">
+            <div class="task-row">
+              <div>
+                <div class="task-title">${escapeHtml(t.title)}</div>
+                <span class="task-reward">+${t.reward} ₽</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                ${actionHtml}
+                ${isParent ? `<button class="btn btn-soft btn-sm" onclick="deleteTask('${t.id}')">✕</button>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderHistory() {
+      const container = document.getElementById("historyList");
+      if (!state.history.length) {
+        container.innerHTML = `<div class="empty">История пока пуста</div>`;
+        return;
+      }
+
+      container.innerHTML = state.history.slice(0, 8).map(h => {
+        const isPlus = h.amount >= 0;
+        const sign = isPlus ? "+" : "−";
+        return `
+          <div class="history-item">
+            <span>${escapeHtml(h.text)}</span>
+            <span class="${isPlus ? "plus" : "minus"}">${sign}${Math.abs(h.amount)} ₽</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function switchTab(tab) {
+      document.getElementById("tab-home").style.display = tab === "home" ? "block" : "none";
+      document.getElementById("tab-tasks").style.display = tab === "tasks" ? "block" : "none";
+      document.getElementById("nav-home").classList.toggle("active", tab === "home");
+      document.getElementById("nav-tasks").classList.toggle("active", tab === "tasks");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.getElementById("parentModeBtn").addEventListener("click", () => {
+      if (isParent) {
+        exitParentMode();
+      } else {
+        document.getElementById("pinInput").value = "";
+        openModal("pinModal");
+      }
+    });
+
+    function checkPin() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === state.pin) {
+        isParent = true;
+        closeModal("pinModal");
+        render();
+      } else {
+        alert("Неверный PIN-код");
+      }
+    }
+
+    function exitParentMode() {
+      isParent = false;
+      render();
+    }
+
+    function openPinChangeModal() {
+      document.getElementById("newPinInput").value = "";
+      openModal("changePinModal");
+    }
+
+    function saveNewPin() {
+      const val = document.getElementById("newPinInput").value.trim();
+      if (val.length < 4) {
+        alert("Введите минимум 4 цифры");
+        return;
+      }
+      state.pin = val;
+      closeModal("changePinModal");
+      saveState();
+      alert("PIN-код обновлён!");
+    }
+
+    document.getElementById("avatarBtn").addEventListener("click", () => {
+      selectedAvatar = state.avatar;
+      document.getElementById("childNameInput").value = state.childName;
+      const grid = document.getElementById("avatarGrid");
+      grid.innerHTML = AVATARS.map(a => `
+        <button type="button" class="avatar-option ${a === selectedAvatar ? "selected" : ""}" onclick="selectAvatar('${a}')">${a}</button>
+      `).join("");
+      openModal("profileModal");
+    });
+
+    function selectAvatar(a) {
+      selectedAvatar = a;
+      document.querySelectorAll(".avatar-option").forEach(btn => {
+        btn.classList.toggle("selected", btn.textContent === a);
+      });
+    }
+
+    function saveProfile() {
+      const name = document.getElementById("childNameInput").value.trim();
+      if (name) state.childName = name;
+      state.avatar = selectedAvatar;
+      closeModal("profileModal");
+      render();
+    }
+
+    function openGoalModal() {
+      document.getElementById("goalEmojiInput").value = "🎯";
+      document.getElementById("goalTitleInput").value = "";
+      document.getElementById("goalTargetInput").value = "";
+      openModal("goalModal");
+    }
+
+    function createGoal() {
+      const emoji = document.getElementById("goalEmojiInput").value.trim() || "🎯";
+      const title = document.getElementById("goalTitleInput").value.trim();
+      const target = Number(document.getElementById("goalTargetInput").value);
+      if (!title || !target || target <= 0) {
+        alert("Укажите название цели и сумму больше 0");
+        return;
+      }
+      state.goals.push({
+        id: "g_" + Date.now(),
+        emoji,
+        title,
+        target,
+        saved: 0
+      });
+      closeModal("goalModal");
+      render();
+    }
+
+    function deleteGoal(id) {
+      const g = state.goals.find(item => item.id === id);
+      if (g && g.saved > 0) {
+        state.wallet += g.saved;
+        addHistory(`Возврат из копилки «${g.title}»`, g.saved);
+      }
+      state.goals = state.goals.filter(item => item.id !== id);
+      render();
+    }
+
+    function openDepositGoal(id) {
+      const goal = state.goals.find(g => g.id === id);
+      if (!goal) return;
+      activeGoalId = id;
+      document.getElementById("depositGoalTitle").textContent = `В копилку: ${goal.title}`;
+      document.getElementById("depositWalletHint").textContent = `В кошельке доступно: ${state.wallet} ₽`;
+      document.getElementById("depositAmountInput").value = "";
+      openModal("depositGoalModal");
+    }
+
+    function confirmDepositGoal() {
+      const amount = Number(document.getElementById("depositAmountInput").value);
+      const goal = state.goals.find(g => g.id === activeGoalId);
+      if (!goal || !amount || amount <= 0) {
+        alert("Введите корректную сумму");
+        return;
+      }
+      if (amount > state.wallet) {
+        alert("В кошельке пока не хватает денег!");
+        return;
+      }
+      state.wallet -= amount;
+      goal.saved += amount;
+      addHistory(`Отложено на «${goal.title}»`, -amount);
+      closeModal("depositGoalModal");
+      render();
+    }
+
+    function openMoneyModal(mode) {
+      moneyMode = mode;
+      document.getElementById("moneyModalTitle").textContent = mode === "add" ? "Начислить деньги" : "Списать деньги";
+      document.getElementById("moneyAmountInput").value = "";
+      document.getElementById("moneyReasonInput").value = "";
+      openModal("moneyModal");
+    }
+
+    function confirmMoneyAction() {
+      const amount = Number(document.getElementById("moneyAmountInput").value);
+      const reason = document.getElementById("moneyReasonInput").value.trim() || (moneyMode === "add" ? "Начисление от родителя" : "Трата");
+      if (!amount || amount <= 0) {
+        alert("Введите сумму больше 0");
+        return;
+      }
+      if (moneyMode === "add") {
+        state.wallet += amount;
+        addHistory(reason, amount);
+      } else {
+        if (amount > state.wallet) {
+          alert("Недостаточно средств в кошельке");
+          return;
+        }
+        state.wallet -= amount;
+        addHistory(reason, -amount);
+      }
+      closeModal("moneyModal");
+      render();
+    }
+
+    function openTaskModal() {
+      document.getElementById("taskTitleInput").value = "";
+      document.getElementById("taskRewardInput").value = "";
+      openModal("taskModal");
+    }
+
+    function createTask() {
+      const title = document.getElementById("taskTitleInput").value.trim();
+      const reward = Number(document.getElementById("taskRewardInput").value);
+      if (!title || !reward || reward <= 0) {
+        alert("Заполните название и награду");
+        return;
+      }
+      state.tasks.push({
+        id: "t_" + Date.now(),
+        title,
+        reward,
+        status: "idle"
+      });
+      closeModal("taskModal");
+      render();
+    }
+
+    function markTaskDone(id) {
+      const task = state.tasks.find(t => t.id === id);
+      if (!task) return;
+      task.status = "pending";
+      render();
+    }
+
+    function approveTask(id) {
+      const task = state.tasks.find(t => t.id === id);
+      if (!task) return;
+      state.wallet += task.reward;
+      task.status = "idle";
+      addHistory(`Задание: ${task.title}`, task.reward);
+      render();
+    }
+
+    function rejectTask(id) {
+      const task = state.tasks.find(t => t.id === id);
+      if (!task) return;
+      task.status = "idle";
+      render();
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(t => t.id !== id);
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    render();
+  </script>
+</body>
+</html>
